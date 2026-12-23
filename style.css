@@ -547,3 +547,27 @@ body.has-mobile-cta{padding-bottom:78px}
   .cmp tbody tr:last-child td.us{border-radius:0}
   .cmp td .yes,.cmp td .no{min-width:22px;height:22px;padding:0 7px;font-size:12px}
 }
+
+/* ---------- أسعار نموذجية + توست + معاينة الرسالة ---------- */
+.sample-note{
+  display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;
+  background:rgba(233,185,73,.08);border:1px solid rgba(233,185,73,.3);
+  border-radius:16px;padding:14px 16px;margin-bottom:18px;
+  font-size:13.5px;line-height:1.75;color:#E8DEC4;
+}
+.sample-note strong{color:var(--gold-soft);font-weight:700;white-space:nowrap}
+.sample-chip{
+  display:inline-block;font-size:11px;font-weight:600;color:var(--gold-soft);
+  background:rgba(233,185,73,.14);border:1px solid rgba(233,185,73,.32);
+  border-radius:999px;padding:3px 9px;margin-inline-start:6px;vertical-align:middle;
+}
+.toast{
+  position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(10px);
+  background:#1D2422;border:1px solid var(--line-2);color:var(--ink);
+  padding:12px 18px;border-radius:14px;font-size:13.5px;line-height:1.6;z-index:99;
+  box-shadow:0 18px 44px -18px rgba(0,0,0,.95);opacity:0;pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;max-width:calc(100% - 40px);text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.preview-lead{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:12px}
+.preview-bubble{white-space:pre-line;margin-bottom:6px}

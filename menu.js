@@ -26,6 +26,19 @@
       .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
       .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
   }
+  var toastEl = null, toastTm = null;
+  function toast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'toast';
+      toastEl.setAttribute('role', 'status');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTm);
+    toastTm = setTimeout(function () { toastEl.classList.remove('show'); }, 3400);
+  }
   function el(html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(cart)); } catch (e) {} }
 
@@ -38,7 +51,10 @@
     '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + R.hours + '</span>' +
     '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>' + R.address + '</span>';
   var callBtn = document.getElementById('callBtn');
-  callBtn.href = 'tel:' + R.phone.replace(/\D/g, '');
+  callBtn.addEventListener('click', function () {
+    if (R.phone) { location.href = 'tel:' + R.phone.replace(/\D/g, ''); }
+    else { toast('رقم المطعم بيتضاف لما المنيو يبقى لمطعم حقيقي.'); }
+  });
 
   /* ---------- الأقسام ---------- */
   var chips = document.getElementById('chips');
@@ -275,9 +291,21 @@
     if (!okPhone) { document.getElementById('cPhone').focus(); return; }
     if (!okAddr) { document.getElementById('cAddr').focus(); return; }
 
-    var url = 'https://wa.me/' + R.whatsapp + '?text=' + encodeURIComponent(buildMessage(t));
-    window.open(url, '_blank', 'noopener');
-    document.getElementById('sheetNote').textContent = 'لو واتساب مفتحش، اضغط على اللينك ده: ' + 'wa.me/' + R.whatsapp;
+    var msg = buildMessage(t);
+    if (R.demo || !R.whatsapp) { showPreview(msg); return; }
+    window.open('https://wa.me/' + R.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+
+  /* ---------- معاينة الرسالة ---------- */
+  function showPreview(msg) {
+    document.getElementById('waPreviewMsg').textContent = msg;
+    document.getElementById('orderForm').hidden = true;
+    document.getElementById('waPreview').hidden = false;
+    sheet.scrollTop = 0;
+  }
+  document.getElementById('backToForm').addEventListener('click', function () {
+    document.getElementById('waPreview').hidden = true;
+    document.getElementById('orderForm').hidden = false;
   });
 
   /* ---------- تهيئة ---------- */

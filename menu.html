@@ -23,10 +23,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
       </a>
       <div class="m-title" id="barTitle">مطعم سفرة<small>مشويات ومأكولات مصرية</small></div>
-      <a class="m-call" href="#" id="callBtn" aria-label="اتصل بالمطعم">
+      <button class="m-call" id="callBtn" type="button" aria-label="رقم المطعم">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
         اتصل
-      </a>
+      </button>
     </div>
   </div>
 </header>
@@ -121,6 +121,12 @@
       ابعت الطلب على واتساب
     </button>
     <p class="sheet-note" id="sheetNote"></p>
+
+    <div id="waPreview" hidden>
+      <p class="preview-lead">دي معاينة الرسالة اللي هتوصل للمطعم على واتساب. النسخة التجريبية مش بتبعت رسالة فعلية.</p>
+      <div class="wa-bubble preview-bubble" id="waPreviewMsg"></div>
+      <button class="btn btn-ghost btn-block" id="backToForm" type="button" style="margin-top:14px">رجوع للتعديل</button>
+    </div>
   </div>
 </section>
 
