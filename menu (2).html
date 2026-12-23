@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مطعم سفرة — المنيو | منيو تجريبي</title>
+<meta name="description" content="منيو مطعم سفرة التجريبي: مشويات ومأكولات مصرية بصور وأسعار وعروض، والطلب يتبعت على واتساب جاهز.">
+<meta name="theme-color" content="#0A0C0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E9B949'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%231A1508' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%231A1508'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="menu-page">
+
+<div class="demo-ribbon">ده منيو تجريبي — الأصناف والأسعار للتوضيح، ومش تابع لأي مطعم حقيقي</div>
+
+<header class="m-top">
+  <div class="wrap">
+    <div class="m-bar">
+      <a class="m-back" href="index.html" aria-label="رجوع لصفحة سفرة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+      <div class="m-title" id="barTitle">مطعم سفرة<small>مشويات ومأكولات مصرية</small></div>
+      <button class="m-call" id="callBtn" type="button" aria-label="رقم المطعم">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+        اتصل
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="m-hero">
+    <div class="brandline">
+      <span class="m-logo" aria-hidden="true">س</span>
+      <div>
+        <h1 id="rName">مطعم سفرة</h1>
+        <div class="meta" id="rMeta"></div>
+      </div>
+    </div>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="search" placeholder="دوّر على صنف… مثلًا كشري" autocomplete="off" aria-label="ابحث في المنيو">
+    </div>
+  </section>
+
+  <div class="chips" id="chipsWrap">
+    <div class="chips-scroll" id="chips" role="tablist" aria-label="أقسام المنيو"></div>
+  </div>
+
+  <section class="offers" id="offersSec" hidden>
+    <div class="offers-head">
+      <h2>عروض النهاردة</h2>
+      <span>لحد آخر اليوم</span>
+    </div>
+    <div class="offer-grid" id="offers"></div>
+  </section>
+
+  <div id="menuBody"></div>
+
+  <p id="noResults" hidden style="text-align:center;color:var(--muted-2);padding:40px 0;font-size:14px">مفيش صنف بالاسم ده. جرّب كلمة تانية.</p>
+</main>
+
+<footer style="margin-top:40px;padding:24px 0 40px">
+  <div class="wrap" style="text-align:center">
+    <p style="font-size:13px;color:var(--muted-2);line-height:1.8">الطلب بيوصل على واتساب المطعم مباشرة.<br>المنيو من <a href="index.html" style="color:var(--gold-soft)">سفرة</a> — أصناف وأسعار للتوضيح.</p>
+  </div>
+</footer>
+
+<!-- شريط السلة -->
+<div class="cartbar" id="cartbar">
+  <button class="cartbar-inner" id="openCart" type="button">
+    <span class="count" id="cartCount">٠</span>
+    <span>عرض الطلب</span>
+    <span class="total"><span id="cartTotal">٠</span> ج.م
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+    </span>
+  </button>
+</div>
+
+<!-- ورقة الطلب -->
+<div class="sheet-back" id="sheetBack"></div>
+<section class="sheet" id="sheet" aria-hidden="true" aria-labelledby="sheetTitle">
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <h2 id="sheetTitle">طلبك <button type="button" id="closeSheet">إغلاق</button></h2>
+  <div class="cart-lines" id="cartLines"></div>
+  <p class="empty" id="cartEmpty" hidden>السلة فاضية. اختار صنف من المنيو الأول.</p>
+
+  <div id="orderForm">
+    <div class="seg" role="radiogroup" aria-label="نوع الطلب">
+      <label><input type="radio" name="otype" value="delivery" checked><span>توصيل</span></label>
+      <label><input type="radio" name="otype" value="pickup"><span>استلام من الفرع</span></label>
+    </div>
+    <div class="field" id="fName">
+      <label for="cName">الاسم</label>
+      <input id="cName" type="text" placeholder="اسمك" autocomplete="name">
+    </div>
+    <div class="field" id="fPhone">
+      <label for="cPhone">رقم الموبايل</label>
+      <input id="cPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel">
+    </div>
+    <div class="field" id="fAddr">
+      <label for="cAddr">العنوان</label>
+      <textarea id="cAddr" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة" autocomplete="street-address"></textarea>
+    </div>
+    <div class="field">
+      <label for="cNote">ملاحظات (اختياري)</label>
+      <textarea id="cNote" placeholder="من غير شطة، زود طحينة…"></textarea>
+    </div>
+
+    <div class="totals">
+      <div class="trow"><span>المجموع</span><span id="tSub">٠ ج.م</span></div>
+      <div class="trow" id="tDelRow"><span>التوصيل</span><span id="tDel">٠ ج.م</span></div>
+      <div class="trow big"><span>الإجمالي</span><span id="tTotal">٠ ج.م</span></div>
+    </div>
+
+    <button class="btn btn-wa btn-block" id="sendOrder" type="button">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a12 12 0 0 1-5.4-4.6c-.6-1-.9-1.9-.9-2.7 0-.8.4-1.4.8-1.7.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.4.5c-.1.2-.3.3-.1.6.4.7 1.7 2 2.7 2.4.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.3.1.2.1.7-.1 1.3Z"/></svg>
+      ابعت الطلب على واتساب
+    </button>
+    <p class="sheet-note" id="sheetNote"></p>
+  </div>
+
+  <div id="waPreview" hidden>
+    <p class="preview-lead">دي معاينة الرسالة اللي هتوصل للمطعم على واتساب. النسخة التجريبية مش بتبعت رسالة فعلية.</p>
+    <div class="wa-bubble preview-bubble" id="waPreviewMsg"></div>
+    <button class="btn btn-ghost btn-block" id="backToForm" type="button" style="margin-top:14px">رجوع للتعديل</button>
+  </div>
+</section>
+
+<script src="menu-data.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
